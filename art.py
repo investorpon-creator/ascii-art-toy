@@ -77,6 +77,7 @@ def help_text() -> str:
         "  /color <name>  — change color (e.g. /color cyan)\n"
         "  /fonts         — list all fonts\n"
         "  /colors        — list all colors\n"
+        "  /history       — show previously rendered texts\n"
         "  /clear         — clear screen\n"
         "  /quit or Ctrl‑C — exit\n"
         "  anything else  — render as ASCII art\n"
@@ -112,6 +113,12 @@ def main():
             if cmd in ("/quit", "/exit", "/q"):
                 print(f"{RESET}Bye!")
                 sys.exit(0)
+
+            elif cmd == "/history":
+                if history:
+                    print("\n".join(f"  {i+1}. {t}" for i, t in enumerate(history)) + "\n")
+                else:
+                    print("No history yet.\n")
 
             elif cmd == "/clear":
                 print(CLEAR, end="")
